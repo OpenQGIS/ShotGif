@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShotGif — 跨平台 GIF 录制与逐帧编辑工具</title>
+  <meta
+    name="description"
+    content="ShotGif 是面向自媒体与教程创作者的轻量级跨平台 GIF 录制与逐帧编辑工具，支持 Windows 与 macOS，内置 gifski 高画质压缩、静止帧去重与文字/SVG 水印。"
+  />
+  <link rel="icon" type="image/png" href="./assets/icon.png" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">
+        <img src="./assets/icon.png" alt="ShotGif" class="brand-icon" />
+        <span class="brand-name">ShotGif</span>
+        <span class="version-pill">v0.3.0</span>
+      </a>
+
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#workflow">核心工作流</a>
+        <a href="#download">下载</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button
+          id="theme-toggle"
+          class="icon-btn"
+          type="button"
+          aria-label="切换浅色或暗色主题"
+          title="切换浅色 / 暗色主题"
+        >
+          <svg id="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+        <a
+          class="repo-link"
+          href="https://github.com/OpenQGIS/ShotGif/releases"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub Releases
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow">Windows &amp; macOS · Tauri v2 + Rust + gifski</div>
+          <h1>录完即剪，轻快趁手的<br />全平台 GIF 录制编辑器</h1>
+          <p class="hero-desc">
+            专为自媒体与技术教程打磨：分离式悬浮录制条精准吸附软件窗口，停止录制秒进逐帧编辑器——删帧、无损去重、加水印、`gifski` 高画质直出，一步到位。
+          </p>
+
+          <div class="hero-cta">
+            <a
+              id="primary-download-btn"
+              class="btn btn-primary"
+              href="https://github.com/OpenQGIS/ShotGif/releases/tag/v0.3.0"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3L3 3L3 21L21 21L21 12M3 18L9 12L13 16L17 13L21 17M18 10L18 3M14.7071 6.2929L18 3L21.2929 6.2929"></path>
+              </svg>
+              <span id="primary-download-label">下载 ShotGif v0.3.0</span>
+            </a>
+            <a class="btn btn-secondary" href="#download">查看全平台安装包</a>
+          </div>
+
+          <dl class="metrics">
+            <div class="metric">
+              <dt>Windows 安装包</dt>
+              <dd class="tabular">2.94 MB</dd>
+            </div>
+            <div class="metric">
+              <dt>核心编码器</dt>
+              <dd>gifski</dd>
+            </div>
+            <div class="metric">
+              <dt>运行平台</dt>
+              <dd>Win / macOS</dd>
+            </div>
+            <div class="metric">
+              <dt>主题与缩放</dt>
+              <dd class="tabular">80%–130%</dd>
+            </div>
+          </dl>
+        </div>
+
+        <figure class="hero-stage">
+          <div class="browser-frame">
+            <img
+              src="./assets/editor-main.png"
+              alt="ShotGif 逐帧编辑器主界面"
+              class="zoomable"
+              data-caption="ShotGif 逐帧编辑器 — 剪辑、水印、导出三栏合一"
+            />
+          </div>
+          <figcaption>点击截图可放大查看细节</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Workflow 1:1 Showcase -->
+    <section id="workflow" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>两步完成高质量动图素材</h2>
+          <p>保留 ScreenToGif 经典的高效工作流，去除繁杂菜单，把常用功能放在手边。</p>
+        </div>
+
+        <div class="showcase-list">
+          <article class="showcase-row">
+            <div class="showcase-text">
+              <span class="step-tag tabular">01 · 录制</span>
+              <h3>分离式悬浮条，框选与吸附窗口同样顺手</h3>
+              <p>
+                左侧一键切换 <strong>区域 / 窗口 / 全屏</strong>，支持鼠标悬停自动吸附软件窗口或自定义拖拽框选（右键即可重画）；右侧独立控制帧率与 <code>F7 / F8</code> 全局快捷键。
+              </p>
+              <ul class="check-list">
+                <li>录制开始后自动隐身，控制条与边框绝不入画</li>
+                <li>空闲状态仍可被外部截图工具正常截取</li>
+                <li>Windows 下基于 <code>DWMWA_EXTENDED_FRAME_BOUNDS</code> 精准贴合可见窗口边缘</li>
+              </ul>
+            </div>
+            <figure class="showcase-media media-compact">
+              <img
+                src="./assets/recorder-bar.png"
+                alt="ShotGif 悬浮录制控制条"
+                class="zoomable"
+                loading="lazy"
+                data-caption="分离式悬浮录制条 — 左范围、右帧率与录制"
+              />
+            </figure>
+          </article>
+
+          <article class="showcase-row showcase-reverse">
+            <div class="showcase-text">
+              <span class="step-tag tabular">02 · 剪辑与导出</span>
+              <h3>逐帧删减、无损去重与文字 / SVG 水印</h3>
+              <p>
+                停止录制后秒进编辑器，底部胶片时间轴支持滚轮浏览与批量连选。合并连续静止帧并将时长自动累加到保留帧，画质零损失大幅压缩体积。
+              </p>
+              <ul class="check-list">
+                <li>删选中 / 删之前 / 删之后、单帧停留时长（ms）与全局倍速</li>
+                <li>实时预览文字与自定义 SVG / PNG 水印，支持记忆上次参数</li>
+                <li>内置 <code>gifski</code> 最佳压缩与可选 <strong>≤ 10MB（微信公众号）</strong> 自动阶梯压缩</li>
+              </ul>
+            </div>
+            <figure class="showcase-media">
+              <img
+                src="./assets/editor-main.png"
+                alt="ShotGif 逐帧编辑器"
+                class="zoomable"
+                loading="lazy"
+                data-caption="逐帧编辑器 — 帧裁剪、重复帧合并、水印与 gifski 导出"
+              />
+            </figure>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download Section -->
+    <section id="download" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>获取 ShotGif <span class="tabular">v0.3.0</span></h2>
+          <p>所有成品包均通过 GitHub Releases 公开分发，按需选择对应平台版本。</p>
+        </div>
+
+        <div class="download-grid">
+          <div class="download-card">
+            <div class="download-platform">Windows (x64)</div>
+            <h3>安装版 &amp; 绿色便携版</h3>
+            <p class="download-meta tabular">安装版 2.94 MB · 绿色版 4.19 MB · Win10 / Win11</p>
+            <p class="download-note">绿色版内含 <code>ShotGif.exe</code> 与 <code>WebView2Loader.dll</code>，解压即用。</p>
+            <div class="download-actions">
+              <a
+                class="btn btn-primary"
+                href="https://github.com/OpenQGIS/ShotGif/releases/download/v0.3.0/ShotGif_0.3.0_x64-setup.exe"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                下载安装版 (.exe)
+              </a>
+              <a
+                class="btn btn-secondary"
+                href="https://github.com/OpenQGIS/ShotGif/releases/download/v0.3.0/ShotGif_0.3.0_x64-portable.zip"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                绿色便携版 (.zip)
+              </a>
+            </div>
+          </div>
+
+          <div class="download-card">
+            <div class="download-platform">macOS (12.3+)</div>
+            <h3>Apple Silicon（M1 及以上）</h3>
+            <p class="download-meta">基于 ScreenCaptureKit 原生录屏 · DMG 安装包</p>
+            <p class="download-note">首次运行需在「系统设置 → 隐私与安全性 → 录屏与系统录音」授权。</p>
+            <a
+              class="btn btn-primary btn-full"
+              href="https://github.com/OpenQGIS/ShotGif/releases/download/v0.3.0/ShotGif_0.3.0_aarch64.dmg"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              下载 macOS 版 (.dmg)
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <strong>ShotGif</strong>
+        <span class="tabular">v0.3.0</span>
+        <span>· Tauri v2 + Rust + React</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/OpenQGIS/ShotGif" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/OpenQGIS/ShotGif/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>
+        <a href="#workflow">核心工作流</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="截图预览">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="关闭预览">×</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

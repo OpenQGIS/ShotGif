@@ -1,14 +1,29 @@
 # ShotGif
 
-> 轻量级、高画质 **桌面录屏 + GIF 逐帧编辑 + 水印压缩** 工具（macOS Apple Silicon 原生构建，基于 **Tauri v2 + Rust + React**）。
+> 轻量级、高画质 **桌面录屏 + GIF 逐帧编辑 + 水印压缩** 工具（支持 **Windows x64** 与 **macOS Apple Silicon**，基于 **Tauri v2 + Rust + React**）。
 
-本仓库用于发布 **ShotGif** 的编译产物、版本更新说明与使用指南（源码开发维护于 Gitee）。
+- **产品主页**：[https://openqgis.github.io/ShotGif/](https://openqgis.github.io/ShotGif/)
+- **下载发行版**：[GitHub Releases](https://github.com/OpenQGIS/ShotGif/releases)
+
+本仓库用于发布 **ShotGif** 的产品主页、编译产物、版本更新说明与使用指南。
 
 ---
 
-## 下载与安装（v0.2.0）
+## 界面预览
 
-- **macOS (Apple Silicon / M 系列芯片)**：前往本仓库右侧 **[Releases](https://github.com/OpenQGIS/ShotGif/releases)** 下载 `ShotGif_0.2.0_aarch64.dmg`（约 4.1 MB），打开后将 `ShotGif.app` 拖入「应用程序」文件夹即可。
+![ShotGif 悬浮录制条](./assets/recorder-bar.png)
+
+![ShotGif 逐帧编辑器](./assets/editor-main.png)
+
+---
+
+## 下载与安装（v0.3.0）
+
+- **Windows (x64 · Win10 / Win11)**：
+  - **安装版（2.94 MB）**：[ShotGif_0.3.0_x64-setup.exe](https://github.com/OpenQGIS/ShotGif/releases/download/v0.3.0/ShotGif_0.3.0_x64-setup.exe)
+  - **绿色便携版（4.19 MB）**：[ShotGif_0.3.0_x64-portable.zip](https://github.com/OpenQGIS/ShotGif/releases/download/v0.3.0/ShotGif_0.3.0_x64-portable.zip)（内含 `ShotGif.exe` 与 `WebView2Loader.dll`，解压即用）
+- **macOS (Apple Silicon · M1 及以上 · macOS 12.3+)**：
+  - **DMG 安装包**：[ShotGif_0.3.0_aarch64.dmg](https://github.com/OpenQGIS/ShotGif/releases/download/v0.3.0/ShotGif_0.3.0_aarch64.dmg)，打开后将 `ShotGif.app` 拖入「应用程序」文件夹即可。
 
 > **首次打开提示**：由于个人开源软件未购买苹果付费开发者公证，如果首次打开系统提示「已损坏」或「无法验证开发者」，在终端执行一次以下命令即可正常使用：
 >
@@ -76,6 +91,12 @@
 ---
 
 ## 版本记录
+
+### `v0.3.0` (2026-12-18)
+- **Windows 全平台完整支持**：实现 Windows 多屏与混合 DPI 枚举、可见窗口精准识别（`DWMWA_CLOAKED` + `DWMWA_EXTENDED_FRAME_BOUNDS`）、区域/窗口/全屏实时录屏与录制期动态隐身（`WDA_EXCLUDEFROMCAPTURE`，空闲仍可被截图），提供安装版（`2.94 MB`）与绿色便携版（`.zip`）。
+- **浅色 / 暗色主题与 UI 缩放**：设置面板支持浅色/暗色主题切换及 `80% ~ 130%` 界面缩放，录制条与编辑器双窗口实时同步。
+- **Keyline Sharp 图标与 Morphicons 弹簧形变动画**：接入 6 枚 Keyline Sharp 图标，右侧「剪辑 / 水印 / 导出」升级为主题色横向滑动指示器，模式切换、播放/暂停与「导出 GIF」三态按钮加入弹簧物理形变动画。
+- **录制与交互打磨**：录制条左范围、右 `fps`+录制排版重构；自定义圆角悬浮下拉菜单；强化全屏与大屏窗口边界提示；窗口与区域范围独立记忆 + 选区右键重画；设置快捷键支持直接按键录入；托盘菜单显示版本号。
 
 ### `v0.2.0` (2026-12-18)
 - **自动识别窗口录制**：框选悬停单击即可自动吸附任意软件窗口，录制条新增「窗口」下拉直选模式。
